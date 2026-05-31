@@ -1,8 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo, useMemo } from "react";
 
+// Dynamically import the shader with a stable reference
 const GrainGradientShader = dynamic(
   () =>
     import("@paper-design/shaders-react").then((mod) => ({
@@ -32,19 +33,27 @@ const SHADER_STYLE: React.CSSProperties = {
   width: "100%",
   height: "100%",
   zIndex: 0,
+  pointerEvents: "none",
 };
 
-export function HeroShaderBackground() {
-  const [ready, setReady] = useState(false);
+/**
+ * Optimized Hero Shader Background.
+ * - Uses memoization to prevent unnecessary re-renders.
+ * - Maintains a single instance of the shader across route changes.
+ */
+export const HeroShaderBackground = memo(function HeroShaderBackground() {
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 500);
-    return () => window.clearTimeout(timer);
+    setMounted(true);
   }, []);
 
-  if (!ready) {
-    return null;
+  const config = useMemo(() => SHADER_CONFIG, []);
+  const style = useMemo(() => SHADER_STYLE, []);
+
+  if (!mounted) {
+    return <div className="absolute inset-0 bg-black z-0" />;
   }
 
-  return <GrainGradientShader {...SHADER_CONFIG} style={SHADER_STYLE} />;
-}
+  return <GrainGradientShader {...config} style={style} />;
+});

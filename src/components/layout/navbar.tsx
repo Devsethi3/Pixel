@@ -12,6 +12,9 @@ import { Button } from "@/components/ui/button";
 import { PackageManagerSelector } from "@/components/docs/package-manager-selector";
 import ThemeToggle from "../ui/theme-toggle";
 import Logo from "../ui/logo";
+import { TextureButton } from "../ui/texture-button";
+import { GitHubStars } from "../github-stars";
+import { TooltipProvider } from "../ui/tooltip";
 
 const navLinks = [
   { href: "/", label: "Home", disabled: false },
@@ -126,23 +129,9 @@ export function Navbar() {
               <div className="hidden sm:block">
                 <PackageManagerSelector />
               </div>
-
-              <Button
-                variant="outline"
-                size="lg"
-                asChild
-                className="text-foreground/80"
-              >
-                <Link
-                  href={SITE_CONFIG.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                >
-                  <Github className="size-4" />
-                  <span className="">GitHub</span>
-                </Link>
-              </Button>
+              <TooltipProvider>
+                <GitHubStars repo="https://github.com/Devsethi3/Pixel" stargazersCount={6} />
+              </TooltipProvider>
 
               <ThemeToggle />
 

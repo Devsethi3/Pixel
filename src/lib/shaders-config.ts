@@ -472,6 +472,141 @@ export const SHADERS_CONFIG: ShaderConfig[] = [
       intensity: 0.22,
     },
   },
+  {
+    id: "undertones-one",
+    name: "Undertones 1",
+    description:
+      "Vibrant dark-mode gradient with green and purple undertones. Excellent for modern, high-contrast dark UIs.",
+    category: "gradients",
+    tags: ["gradient", "dark", "vibrant", "green", "purple"],
+    colors: ["#00FF88", "#8B5CF6", "#EC4899"],
+    performanceRating: "low",
+    dependencies: ["@paper-design/shaders-react"],
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        default: "-",
+        description: "Content to render above the shader background",
+        required: false,
+      },
+      {
+        name: "className",
+        type: "string",
+        default: '""',
+        description: "Additional CSS classes for the container",
+        required: false,
+      },
+      {
+        name: "speed",
+        type: "number",
+        default: "0.2",
+        description: "Animation speed",
+        required: false,
+      },
+      {
+        name: "intensity",
+        type: "number",
+        default: "0.25",
+        description: "Visual intensity",
+        required: false,
+      },
+    ],
+    defaultProps: {
+      speed: 0.2,
+      intensity: 0.25,
+    },
+  },
+  {
+    id: "undertones-two",
+    name: "Undertones 2",
+    description:
+      "Minimalist dark gradient with warm orange streaks. Perfect for sleek, sophisticated dark-themed applications.",
+    category: "gradients",
+    tags: ["gradient", "dark", "minimal", "orange", "warm"],
+    colors: ["#F59E0B", "#FFFFFF", "#FB923C"],
+    performanceRating: "low",
+    dependencies: ["@paper-design/shaders-react"],
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        default: "-",
+        description: "Content to render above the shader background",
+        required: false,
+      },
+      {
+        name: "className",
+        type: "string",
+        default: '""',
+        description: "Additional CSS classes for the container",
+        required: false,
+      },
+      {
+        name: "speed",
+        type: "number",
+        default: "0.15",
+        description: "Animation speed",
+        required: false,
+      },
+      {
+        name: "intensity",
+        type: "number",
+        default: "0.2",
+        description: "Visual intensity",
+        required: false,
+      },
+    ],
+    defaultProps: {
+      speed: 0.15,
+      intensity: 0.2,
+    },
+  },
+  {
+    id: "undertones-three",
+    name: "Undertones 3",
+    description:
+      "Clean, bright gradient with soft blue and silver tones. Ideal for light-mode hero sections and clean product pages.",
+    category: "gradients",
+    tags: ["gradient", "light", "silver", "blue", "clean"],
+    colors: ["#FFFFFF", "#E0E7FF", "#C7D2FE"],
+    performanceRating: "low",
+    dependencies: ["@paper-design/shaders-react"],
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        default: "-",
+        description: "Content to render above the shader background",
+        required: false,
+      },
+      {
+        name: "className",
+        type: "string",
+        default: '""',
+        description: "Additional CSS classes for the container",
+        required: false,
+      },
+      {
+        name: "speed",
+        type: "number",
+        default: "0.1",
+        description: "Animation speed",
+        required: false,
+      },
+      {
+        name: "intensity",
+        type: "number",
+        default: "0.15",
+        description: "Visual intensity",
+        required: false,
+      },
+    ],
+    defaultProps: {
+      speed: 0.1,
+      intensity: 0.15,
+    },
+  },
 ];
 
 export function getShaderById(id: string): ShaderConfig | undefined {

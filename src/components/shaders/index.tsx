@@ -23,6 +23,9 @@ const shaderComponents: Record<string, ComponentType<ShaderComponentProps>> = {
   }),
   "grid-morph": dynamic(() => import("./grid-morph"), { ssr: false }),
   "glitch-wave": dynamic(() => import("./glitch-wave"), { ssr: false }),
+  "undertones-one": dynamic(() => import("./undertones-one"), { ssr: false }),
+  "undertones-two": dynamic(() => import("./undertones-two"), { ssr: false }),
+  "undertones-three": dynamic(() => import("./undertones-three"), { ssr: false }),
 };
 
 export function getShaderComponent(
