@@ -8,7 +8,6 @@ import {
 } from "@/components/kibo-ui/announcement";
 import { CodeBlockCommand } from "../ui/code-block-command";
 import HeroActions from "./hero-actions";
-import { HeroShaderBackground } from "./hero-shader";
 
 const DESCRIPTION_TEXT =
   "Production-ready shader components for React & Next.js. Copy and paste with shadcn CLI. Open source.";
@@ -25,15 +24,13 @@ const CLI_COMMANDS = {
 export function LandingHero() {
   return (
     <section className="relative min-h-svh overflow-hidden border-b border-border">
-      <HeroShaderBackground />
-
       <div className="relative z-10 mx-auto flex min-h-svh max-w-6xl items-center px-2">
         <div className="w-full max-w-2xl space-y-8 py-24">
           <div>
             <Announcement className="h-7">
               <AnnouncementTag>Latest update</AnnouncementTag>
               <AnnouncementTitle>
-                New Shader
+               7+ New Shader
                 <ArrowUpRightIcon
                   className="shrink-0 text-muted-foreground"
                   size={16}

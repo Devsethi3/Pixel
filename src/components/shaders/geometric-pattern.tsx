@@ -23,13 +23,6 @@ export default function GeometricPattern({
   "data-reduce-animation": reduceAnimation = false,
   "data-reduced-quality": reducedQuality = false,
 }: GeometricPatternProps) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
   // Adaptive parameters based on device quality
   const adaptiveSpeed = reduceAnimation ? speed * 0.6 : speed;
   const adaptiveIntensity =
@@ -41,33 +34,33 @@ export default function GeometricPattern({
 
   return (
     <div
-      className={cn("relative overflow-hidden", className)}
+      className={cn("relative overflow-hidden w-full h-full", className)}
       style={{ position: "relative" }}
     >
-      {ready && (
-        <GrainGradient
-          colors={["#F59E0B", "#D97706", "#92400E"]}
-          colorBack="#00000000"
-          speed={adaptiveSpeed}
-          scale={adaptiveScale}
-          rotation={75}
-          offsetX={0.25}
-          offsetY={-0.05}
-          softness={0.62}
-          intensity={adaptiveIntensity}
-          noise={adaptiveNoise}
-          shape="wave"
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            zIndex: 0,
-          }}
-        />
-      )}
-      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+      <GrainGradient
+        colors={["#F59E0B", "#D97706", "#92400E"]}
+        colorBack="#00000000"
+        speed={adaptiveSpeed}
+        scale={adaptiveScale}
+        rotation={75}
+        offsetX={0.25}
+        offsetY={-0.05}
+        softness={0.62}
+        intensity={adaptiveIntensity}
+        noise={adaptiveNoise}
+        shape="wave"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: 0,
+        }}
+      />
+      <div style={{ position: "relative", zIndex: 1 }} className="h-full w-full">
+        {children}
+      </div>
     </div>
   );
 }

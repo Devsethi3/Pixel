@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Button } from "../ui/button";
 
 const PM_ICONS: Record<PackageManager, React.ReactNode> = {
   pnpm: (
@@ -48,15 +49,17 @@ export function PackageManagerSelector() {
 
   return (
     <div ref={ref} className="relative">
-      <button
+      <Button
+      size={'lg'}
+      variant={'secondary'}
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 rounded-md border px-2.5 py-2 text-xs font-medium border-border hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-input/30"
+        className="flex items-center"
         aria-label="Select package manager"
       >
         {PM_ICONS[manager]}
         <span className="hidden sm:inline">{manager}</span>
         <ChevronDown className="size-3 opacity-50" />
-      </button>
+      </Button>
 
       <AnimatePresence>
         {open && (

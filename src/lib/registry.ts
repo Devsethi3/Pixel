@@ -1447,6 +1447,183 @@ export default function SolarFlare({
     </div>
   );
 }`,
+
+  "undertones-one": `"use client";
+
+import { useEffect, useState } from "react";
+import { GrainGradient } from "@paper-design/shaders-react";
+import { cn } from "@/lib/utils";
+
+interface UndertonesOneProps {
+  children?: React.ReactNode;
+  className?: string;
+  speed?: number;
+  intensity?: number;
+}
+
+export default function UndertonesOne({
+  children,
+  className,
+  speed = 0.2,
+  intensity = 0.25,
+}: UndertonesOneProps) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <div
+      className={cn("relative overflow-hidden", className)}
+      style={{ position: "relative" }}
+    >
+      {ready && (
+        <GrainGradient
+          colors={["#00FF88", "#8B5CF6", "#EC4899"]}
+          colorBack="#000000"
+          speed={speed}
+          scale={0.8}
+          rotation={135}
+          offsetX={0.2}
+          offsetY={-0.1}
+          softness={0.5}
+          intensity={intensity}
+          noise={0.2}
+          shape="wave"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            zIndex: 0,
+          }}
+        />
+      )}
+      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+    </div>
+  );
+}`,
+
+  "undertones-two": `"use client";
+
+import { useEffect, useState } from "react";
+import { GrainGradient } from "@paper-design/shaders-react";
+import { cn } from "@/lib/utils";
+
+interface UndertonesTwoProps {
+  children?: React.ReactNode;
+  className?: string;
+  speed?: number;
+  intensity?: number;
+}
+
+export default function UndertonesTwo({
+  children,
+  className,
+  speed = 0.15,
+  intensity = 0.2,
+}: UndertonesTwoProps) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <div
+      className={cn("relative overflow-hidden", className)}
+      style={{ position: "relative" }}
+    >
+      {ready && (
+        <GrainGradient
+          colors={["#F59E0B", "#FFFFFF", "#FB923C"]}
+          colorBack="#000000"
+          speed={speed}
+          scale={0.6}
+          rotation={45}
+          offsetX={0}
+          offsetY={0}
+          softness={0.8}
+          intensity={intensity}
+          noise={0.15}
+          shape="wave"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            zIndex: 0,
+          }}
+        />
+      )}
+      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+    </div>
+  );
+}`,
+
+  "undertones-three": `"use client";
+
+import { useEffect, useState } from "react";
+import { GrainGradient } from "@paper-design/shaders-react";
+import { cn } from "@/lib/utils";
+
+interface UndertonesThreeProps {
+  children?: React.ReactNode;
+  className?: string;
+  speed?: number;
+  intensity?: number;
+}
+
+export default function UndertonesThree({
+  children,
+  className,
+  speed = 0.1,
+  intensity = 0.15,
+}: UndertonesThreeProps) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <div
+      className={cn("relative overflow-hidden", className)}
+      style={{ position: "relative" }}
+    >
+      {ready && (
+        <GrainGradient
+          colors={["#FFFFFF", "#E0E7FF", "#C7D2FE"]}
+          colorBack="#F8FAFC"
+          speed={speed}
+          scale={0.9}
+          rotation={-15}
+          offsetX={-0.1}
+          offsetY={0.1}
+          softness={0.9}
+          intensity={intensity}
+          noise={0.1}
+          shape="wave"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            zIndex: 0,
+          }}
+        />
+      )}
+      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+    </div>
+  );
+}`,
 };
 
 // Preview component map for dynamic rendering

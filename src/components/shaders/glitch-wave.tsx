@@ -23,13 +23,6 @@ export default function GlitchWave({
   "data-reduce-animation": reduceAnimation = false,
   "data-reduced-quality": reducedQuality = false,
 }: GlitchWaveProps) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
   // Adaptive parameters based on device quality
   const adaptiveSpeed = reduceAnimation ? speed * 0.6 : speed;
   const adaptiveIntensity =
@@ -41,33 +34,33 @@ export default function GlitchWave({
 
   return (
     <div
-      className={cn("relative overflow-hidden", className)}
+      className={cn("relative overflow-hidden w-full h-full", className)}
       style={{ position: "relative" }}
     >
-      {ready && (
-        <GrainGradient
-          colors={["#EF4444", "#DC2626", "#1C1917"]}
-          colorBack="#0A0000"
-          speed={adaptiveSpeed}
-          scale={adaptiveScale}
-          rotation={-45}
-          offsetX={0.3}
-          offsetY={0.1}
-          softness={0.45}
-          intensity={adaptiveIntensity}
-          noise={adaptiveNoise}
-          shape="wave"
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            zIndex: 0,
-          }}
-        />
-      )}
-      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+      <GrainGradient
+        colors={["#EF4444", "#DC2626", "#1C1917"]}
+        colorBack="#0A0000"
+        speed={adaptiveSpeed}
+        scale={adaptiveScale}
+        rotation={-45}
+        offsetX={0.3}
+        offsetY={0.1}
+        softness={0.45}
+        intensity={adaptiveIntensity}
+        noise={adaptiveNoise}
+        shape="wave"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: 0,
+        }}
+      />
+      <div style={{ position: "relative", zIndex: 1 }} className="h-full w-full">
+        {children}
+      </div>
     </div>
   );
 }

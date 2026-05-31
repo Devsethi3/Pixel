@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo, useState, memo } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Heart, Copy, Check, ArrowRight } from "lucide-react";
@@ -31,7 +31,7 @@ const perfLabels: Record<string, string> = {
   high: "Heavy",
 };
 
-export function ShaderCard({ shader }: ShaderCardProps) {
+export const ShaderCard = memo(function ShaderCard({ shader }: ShaderCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite);
   const isFavorited = useFavoritesStore((s) => s.favorites.includes(shader.id));
@@ -193,4 +193,4 @@ export function ShaderCard({ shader }: ShaderCardProps) {
       </motion.div>
     </motion.div>
   );
-}
+});

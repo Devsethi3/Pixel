@@ -18,12 +18,12 @@ const HeroActions = () => {
         transition={{ delay: 0.4, duration: 0.5 }}
         className="flex flex-wrap items-center gap-3 pt-2"
       >
-        <Button asChild className="group h-10 px-4" size={"lg"}>
+        <TextureButton asChild className="group h-10 px-4" size={"lg"}>
           <Link href="/docs" className="gap-2 flex items-center">
             <span>Get Started</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
-        </Button>
+        </TextureButton>
         <TextureButton asChild size={"lg"} variant={"accent"} className="h-10 px-4">
           <Link
             href={SITE_CONFIG.github}

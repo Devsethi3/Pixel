@@ -13,6 +13,7 @@ import {
 } from "geist/font/pixel";
 import { Providers } from "@/components/providers/providers";
 import { Navbar } from "@/components/layout/navbar";
+import { PersistentHeroShader } from "@/components/landing/persistent-hero-shader";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -204,6 +205,7 @@ export default function RootLayout({
       >
         <Providers>
           <div className="relative flex min-h-screen flex-col">
+            <PersistentHeroShader />
             <Navbar />
             <main className="flex-1">{children}</main>
           </div>
